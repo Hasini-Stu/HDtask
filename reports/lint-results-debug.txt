@@ -1,0 +1,363 @@
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/java/com/example/voting/ui/PollAdapter.java:62: Warning: Implicitly using the default locale is a common source of bugs: Use String.format(Locale, ...) instead [DefaultLocale]
+        String shareText = String.format(
+                           ^
+
+   Explanation for issues of type "DefaultLocale":
+   Calling String#toLowerCase() or #toUpperCase() without specifying an
+   explicit locale is a common source of bugs. The reason for that is that
+   those methods will use the current locale on the user's device, and even
+   though the code appears to work correctly when you are developing the app,
+   it will fail in some locales. For example, in the Turkish locale, the
+   uppercase replacement for i is not I.
+
+   If you want the methods to just perform ASCII replacement, for example to
+   convert an enum name, call String#toUpperCase(Locale.ROOT) instead. If you
+   really want to use the current locale, call
+   String#toUpperCase(Locale.getDefault()) instead.
+
+   https://developer.android.com/reference/java/util/Locale.html#default_locale
+
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/build.gradle:12: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+        targetSdk 35
+        ~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application or sdk runs on a version of Android that is more
+   recent than your targetSdkVersion specifies that it has been tested with,
+   various compatibility modes kick in. This ensures that your application
+   continues to work, but it may look out of place. For example, if the
+   targetSdkVersion is less than 14, your app may get an option button in the
+   UI.
+
+   To fix this issue, set the targetSdkVersion to the highest available value.
+   Then test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+/Users/hasinidealwis/AndroidStudioProjects/voting/gradle/libs.versions.toml:2: Warning: A newer version of com.android.application than 8.9.1 is available: 8.10.1. (There is also a newer version of 8.9.𝑥 available, if upgrading to 8.10.1 is difficult: 8.9.3) [AndroidGradlePluginVersion]
+agp = "8.9.1"
+      ~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/gradle/libs.versions.toml:2: Warning: A newer version of com.android.application than 8.9.1 is available: 8.10.1. (There is also a newer version of 8.9.𝑥 available, if upgrading to 8.10.1 is difficult: 8.9.3) [AndroidGradlePluginVersion]
+agp = "8.9.1"
+      ~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/gradle/libs.versions.toml:2: Warning: A newer version of com.android.application than 8.9.1 is available: 8.10.1. (There is also a newer version of 8.9.𝑥 available, if upgrading to 8.10.1 is difficult: 8.9.3) [AndroidGradlePluginVersion]
+agp = "8.9.1"
+      ~~~~~~~
+
+   Explanation for issues of type "AndroidGradlePluginVersion":
+   This detector looks for usage of the Android Gradle Plugin where the
+   version you are using is not the current stable release. Using older
+   versions is fine, and there are cases where you deliberately want to stick
+   with an older version. However, you may simply not be aware that a more
+   recent version is available, and that is what this lint check helps find.
+
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/build.gradle:42: Warning: A newer version of com.google.firebase:firebase-bom than 32.7.2 is available: 33.14.0 [GradleDependency]
+    implementation platform('com.google.firebase:firebase-bom:32.7.2')
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/build.gradle:53: Warning: A newer version of com.squareup.okhttp3:logging-interceptor than 4.9.0 is available: 4.12.0 [GradleDependency]
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.9.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/build.gradle:56: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel than 2.7.0 is available: 2.9.0 [GradleDependency]
+    implementation 'androidx.lifecycle:lifecycle-viewmodel:2.7.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/build.gradle:57: Warning: A newer version of androidx.lifecycle:lifecycle-livedata than 2.7.0 is available: 2.9.0 [GradleDependency]
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.7.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/build.gradle:60: Warning: A newer version of androidx.room:room-runtime than 2.6.1 is available: 2.7.1 [GradleDependency]
+    implementation 'androidx.room:room-runtime:2.6.1'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/build.gradle:61: Warning: A newer version of androidx.room:room-compiler than 2.6.1 is available: 2.7.1 [GradleDependency]
+    annotationProcessor 'androidx.room:room-compiler:2.6.1'
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/java/com/example/voting/ui/PollAdapter.java:37: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+        notifyDataSetChanged();
+        ~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/java/com/example/voting/ui/PopularPollsAdapter.java:49: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+        notifyDataSetChanged();
+        ~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/java/com/example/voting/ui/RecentActivityAdapter.java:47: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+        notifyDataSetChanged();
+        ~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "NotifyDataSetChanged":
+   The RecyclerView adapter's onNotifyDataSetChanged method does not specify
+   what about the data set has changed, forcing any observers to assume that
+   all existing items and structure may no longer be valid. `LayoutManager`s
+   will be forced to fully rebind and relayout all visible views.
+
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/values/colors.xml:3: Warning: The resource R.color.black appears to be unused [UnusedResources]
+    <color name="black">#FF000000</color>
+           ~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/values/colors.xml:4: Warning: The resource R.color.white appears to be unused [UnusedResources]
+    <color name="white">#FFFFFFFF</color>
+           ~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
+
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/item_poll.xml:16: Warning: This LinearLayout layout or its LinearLayout parent is unnecessary [UselessParent]
+        <LinearLayout
+         ~~~~~~~~~~~~
+
+   Explanation for issues of type "UselessParent":
+   A layout with children that has no siblings, is not a scrollview or a root
+   layout, and does not have a background, can be removed and have its
+   children moved directly into the parent for a flatter and more efficient
+   layout hierarchy.
+
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/build.gradle:42: Warning: Use version catalog instead [UseTomlInstead]
+    implementation platform('com.google.firebase:firebase-bom:32.7.2')
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/build.gradle:43: Warning: Use version catalog instead [UseTomlInstead]
+    implementation 'com.google.firebase:firebase-auth'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/build.gradle:44: Warning: Use version catalog instead [UseTomlInstead]
+    implementation 'com.google.firebase:firebase-firestore'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/build.gradle:45: Warning: Use version catalog instead [UseTomlInstead]
+    implementation 'com.google.firebase:firebase-messaging'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/build.gradle:48: Warning: Use version catalog instead [UseTomlInstead]
+    implementation 'androidx.biometric:biometric:1.2.0-alpha05'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/build.gradle:51: Warning: Use version catalog instead [UseTomlInstead]
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/build.gradle:52: Warning: Use version catalog instead [UseTomlInstead]
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/build.gradle:53: Warning: Use version catalog instead [UseTomlInstead]
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.9.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/build.gradle:56: Warning: Use version catalog instead [UseTomlInstead]
+    implementation 'androidx.lifecycle:lifecycle-viewmodel:2.7.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/build.gradle:57: Warning: Use version catalog instead [UseTomlInstead]
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.7.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/build.gradle:60: Warning: Use version catalog instead [UseTomlInstead]
+    implementation 'androidx.room:room-runtime:2.6.1'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/build.gradle:61: Warning: Use version catalog instead [UseTomlInstead]
+    annotationProcessor 'androidx.room:room-compiler:2.6.1'
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/build.gradle:64: Warning: Use version catalog instead [UseTomlInstead]
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UseTomlInstead":
+   If your project is using a libs.versions.toml file, you should place all
+   Gradle dependencies in the TOML file. This lint check looks for version
+   declarations outside of the TOML file and suggests moving them (and in the
+   IDE, provides a quickfix to performing the operation automatically).
+
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_main.xml:36: Warning: Missing contentDescription attribute on image [ContentDescription]
+        <ImageView
+         ~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_main.xml:68: Warning: Missing contentDescription attribute on image [ContentDescription]
+        <ImageView
+         ~~~~~~~~~
+
+   Explanation for issues of type "ContentDescription":
+   Non-textual widgets like ImageViews and ImageButtons should use the
+   contentDescription attribute to specify a textual description of the widget
+   such that screen readers and other accessibility tools can adequately
+   describe the user interface.
+
+   Note that elements in application screens that are purely decorative and do
+   not provide any content or enable a user action should not have
+   accessibility content descriptions. In this case, set their descriptions to
+   @null. If your app's minSdkVersion is 16 or higher, you can instead set
+   these graphical elements' android:importantForAccessibility attributes to
+   no.
+
+   Note that for text fields, you should not set both the hint and the
+   contentDescription attributes since the hint will never be shown. Just set
+   the hint.
+
+   https://developer.android.com/guide/topics/ui/accessibility/apps#special-cases
+
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_create_poll.xml:81: Warning: 'clickable' attribute found, please also add 'focusable' [KeyboardInaccessibleWidget]
+                android:clickable="true"/>
+                ~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "KeyboardInaccessibleWidget":
+   A widget that is declared to be clickable but not declared to be focusable
+   is not accessible via the keyboard. Please add the focusable attribute as
+   well.
+
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/java/com/example/voting/ui/PollAdapter.java:54: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.endTime.setText("Ends: " + endTime);
+                               ~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/java/com/example/voting/ui/PollAdapter.java:54: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        holder.endTime.setText("Ends: " + endTime);
+                               ~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/java/com/example/voting/ui/RecentActivityAdapter.java:36: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.textDate.setText("ID: " + poll.getId());
+                                ~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/java/com/example/voting/ui/RecentActivityAdapter.java:36: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        holder.textDate.setText("ID: " + poll.getId());
+                                ~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_create_poll.xml:17: Warning: Hardcoded string "Title", should use @string resource [HardcodedText]
+            android:hint="Title">
+            ~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_create_poll.xml:27: Warning: Hardcoded string "Description", should use @string resource [HardcodedText]
+            android:hint="Description"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_create_poll.xml:39: Warning: Hardcoded string "Options", should use @string resource [HardcodedText]
+            android:text="Options"
+            ~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_create_poll.xml:56: Warning: Hardcoded string "Add Option", should use @string resource [HardcodedText]
+            android:text="Add Option"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_create_poll.xml:65: Warning: Hardcoded string "End Time", should use @string resource [HardcodedText]
+            android:text="End Time"
+            ~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_create_poll.xml:74: Warning: Hardcoded string "Select end date & time", should use @string resource [HardcodedText]
+            android:hint="Select end date &amp; time"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_create_poll.xml:88: Warning: Hardcoded string "Save Poll", should use @string resource [HardcodedText]
+            android:text="Save Poll"
+            ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_dashboard.xml:30: Warning: Hardcoded string "Dashboard", should use @string resource [HardcodedText]
+            android:text="Dashboard"
+            ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_dashboard.xml:74: Warning: Hardcoded string "Active Polls", should use @string resource [HardcodedText]
+                            android:text="Active Polls"
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_dashboard.xml:82: Warning: Hardcoded string "0", should use @string resource [HardcodedText]
+                            android:text="0"
+                            ~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_dashboard.xml:107: Warning: Hardcoded string "Total Votes", should use @string resource [HardcodedText]
+                            android:text="Total Votes"
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_dashboard.xml:115: Warning: Hardcoded string "0", should use @string resource [HardcodedText]
+                            android:text="0"
+                            ~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_dashboard.xml:140: Warning: Hardcoded string "Recent Activity", should use @string resource [HardcodedText]
+                        android:text="Recent Activity"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_dashboard.xml:169: Warning: Hardcoded string "Popular Polls", should use @string resource [HardcodedText]
+                        android:text="Popular Polls"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_login.xml:14: Warning: Hardcoded string "Email", should use @string resource [HardcodedText]
+        android:hint="Email"
+        ~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_login.xml:30: Warning: Hardcoded string "Password", should use @string resource [HardcodedText]
+        android:hint="Password"
+        ~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_login.xml:47: Warning: Hardcoded string "Login", should use @string resource [HardcodedText]
+        android:text="Login"
+        ~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_login.xml:55: Warning: Hardcoded string "Login with Biometric", should use @string resource [HardcodedText]
+        android:text="Login with Biometric"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_login.xml:64: Warning: Hardcoded string "Login with OTP", should use @string resource [HardcodedText]
+        android:text="Login with OTP"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_login.xml:73: Warning: Hardcoded string "Register New Account", should use @string resource [HardcodedText]
+        android:text="Register New Account"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_main.xml:31: Warning: Hardcoded string "My Polls", should use @string resource [HardcodedText]
+            android:text="My Polls"
+            ~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_main.xml:80: Warning: Hardcoded string "You have no polls yet. Create one", should use @string resource [HardcodedText]
+            android:text="You have no polls yet. Create one"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_main.xml:93: Warning: Hardcoded string "Create Poll", should use @string resource [HardcodedText]
+            android:contentDescription="Create Poll" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_main.xml:99: Warning: Hardcoded string "or clone and modify our sample poll to get an idea", should use @string resource [HardcodedText]
+            android:text="or clone and modify our sample poll to get an idea"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_main.xml:112: Warning: Hardcoded string "Clone Sample Poll", should use @string resource [HardcodedText]
+            android:contentDescription="Clone Sample Poll" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_main.xml:118: Warning: Hardcoded string "Do you need a multi question survey? Go to questionnaires", should use @string resource [HardcodedText]
+            android:text="Do you need a multi question survey? Go to questionnaires"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_main.xml:131: Warning: Hardcoded string "Go to Questionnaires", should use @string resource [HardcodedText]
+            android:contentDescription="Go to Questionnaires" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/activity_main.xml:154: Warning: Hardcoded string "Add Poll", should use @string resource [HardcodedText]
+        android:contentDescription="Add Poll" />
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/menu/bottom_nav_menu.xml:6: Warning: Hardcoded string "Polls", should use @string resource [HardcodedText]
+        android:title="Polls" />
+        ~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/menu/bottom_nav_menu.xml:10: Warning: Hardcoded string "Questionnaires", should use @string resource [HardcodedText]
+        android:title="Questionnaires" />
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/menu/bottom_nav_menu.xml:14: Warning: Hardcoded string "Dashboard", should use @string resource [HardcodedText]
+        android:title="Dashboard" />
+        ~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/menu/bottom_nav_menu.xml:18: Warning: Hardcoded string "Menu", should use @string resource [HardcodedText]
+        android:title="Menu" />
+        ~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/layout/item_poll.xml:59: Warning: Hardcoded string "Share Poll", should use @string resource [HardcodedText]
+                android:contentDescription="Share Poll"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/menu/main_menu.xml:7: Warning: Hardcoded string "Profile", should use @string resource [HardcodedText]
+        android:title="Profile"
+        ~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/menu/main_menu.xml:13: Warning: Hardcoded string "Settings", should use @string resource [HardcodedText]
+        android:title="Settings"
+        ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/hasinidealwis/AndroidStudioProjects/voting/app/src/main/res/menu/main_menu.xml:19: Warning: Hardcoded string "Logout", should use @string resource [HardcodedText]
+        android:title="Logout"
+        ~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "HardcodedText":
+   Hardcoding text attributes directly in layout files is bad for several
+   reasons:
+
+   * When creating configuration variations (for example for landscape or
+   portrait) you have to repeat the actual text (and keep it up to date when
+   making changes)
+
+   * The application cannot be translated to other languages by just adding
+   new translations for existing string resources.
+
+   There are quickfixes to automatically extract this hardcoded string into a
+   resource lookup.
+
+0 errors, 73 warnings
